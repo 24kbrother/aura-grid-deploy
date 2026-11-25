@@ -1,7 +1,7 @@
 name: "Aura Grid Lite"
 description: "Aura Grid 开源全屋智能数字孪生控制中枢 (支持 HAOS / 冬瓜OS)"
 slug: "aura_grid_lite"
-version: "1.6.9-lite"
+version: "1.6.10-lite"
 image: "ghcr.io/24kbrother/aura-grid"
 init: false
 arch:
@@ -26,8 +26,8 @@ ports_description:
 # Supervisor Watchdog 健康检查 (绑定原生 /health)
 watchdog: "http://[HOST]:[PORT:8500]/health"
 
-# 最小特权安全基线
-homeassistant_api: false
+# 允许访问 Home Assistant 核心 API (Supervisor 通信通道)
+homeassistant_api: true
 hassio_api: false
 
 # 环境变量显式注入
