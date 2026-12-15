@@ -62,11 +62,12 @@ ask_user() {
     local default_val="$2"
     local val=""
     if [ -t 0 ]; then
-        read -p "$prompt" val || true
+        read -r -p "$prompt" val || true
     elif (exec </dev/tty) 2>/dev/null; then
-        read -p "$prompt" val </dev/tty 2>/dev/null || true
+        printf "%s" "$prompt" >/dev/tty 2>/dev/null || true
+        read -r val </dev/tty 2>/dev/null || true
     else
-        read val 2>/dev/null || true
+        read -r val 2>/dev/null || true
     fi
     echo "${val:-$default_val}"
 }
@@ -190,9 +191,17 @@ if [ -f "./docker-compose.yml" ] && grep -q 'aura-grid-pro' ./docker-compose.yml
 fi
 
 if [ -n "$EXISTING_PRO_CONTAINER" ] || [ -n "$EXISTING_PRO_DIR" ]; then
-    PRO_STATUS="running"
     if [ -n "$EXISTING_PRO_CONTAINER" ]; then
-        PRO_STATUS=$($DOCKER_CMD inspect -f '{{.State.Status}}' "$EXISTING_PRO_CONTAINER" 2>/dev/null || echo "running")
+        RAW_PRO_STATUS=$($DOCKER_CMD inspect -f '{{.State.Status}}' "$EXISTING_PRO_CONTAINER" 2>/dev/null || true)
+        case "$RAW_PRO_STATUS" in
+            running)    PRO_STATUS="运行中 (running)" ;;
+            exited)     PRO_STATUS="已停止 (exited)" ;;
+            paused)     PRO_STATUS="已暂停 (paused)" ;;
+            restarting) PRO_STATUS="重启中 (restarting)" ;;
+            *)          PRO_STATUS="${RAW_PRO_STATUS:-未知 (unknown)}" ;;
+        esac
+    else
+        PRO_STATUS="未运行 (编排就绪，未检测到容器)"
     fi
     print_msg "\n${YELLOW}==================================================================${NC}"
     print_msg "${YELLOW}[!] 警告：雷达探测到宿主机已部署并运行 AURA GRID PRO 旗舰商业版！${NC}"
@@ -268,7 +277,18 @@ fi
 
 # 3. 智能分流与任意目录自感知无缝升级
 if [ "$IS_VALID_EXISTING_INSTANCE" = "true" ]; then
-    CONTAINER_STATUS=$($DOCKER_CMD inspect -f '{{.State.Status}}' "$EXISTING_CONTAINER" 2>/dev/null || echo "running")
+    if [ -n "$EXISTING_CONTAINER" ]; then
+        RAW_STATUS=$($DOCKER_CMD inspect -f '{{.State.Status}}' "$EXISTING_CONTAINER" 2>/dev/null || true)
+        case "$RAW_STATUS" in
+            running)    CONTAINER_STATUS="运行中 (running)" ;;
+            exited)     CONTAINER_STATUS="已停止 (exited)" ;;
+            paused)     CONTAINER_STATUS="已暂停 (paused)" ;;
+            restarting) CONTAINER_STATUS="重启中 (restarting)" ;;
+            *)          CONTAINER_STATUS="${RAW_STATUS:-未知 (unknown)}" ;;
+        esac
+    else
+        CONTAINER_STATUS="未运行 (未检测到运行容器)"
+    fi
     print_msg "${GREEN}[+] 雷达探测到宿主机已部署 Aura Grid Lite 实例！${NC}"
     print_msg "  • 物理安装目录: ${BLUE}${EXISTING_TARGET_DIR}${NC}"
     print_msg "  • 容器当前状态: ${CYAN}${CONTAINER_STATUS}${NC}"

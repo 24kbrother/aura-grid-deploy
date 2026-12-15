@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.11-lite (2026-12-16)
+
+### Home Assistant Ingress Asset Fix & UI Cleanup
+* **HA Ingress Static Asset Routing**: Automatically prefix `/floorplans/...` and `/icons/...` URLs with `X-Ingress-Path` when running inside Home Assistant Ingress, fixing broken floorplan and icon previews after uploading assets in Add-on mode.
+* **First-Login Modal Removal**: Removed the legacy `v1.5.6-LITE` upgrade deployment reminder modal on initial login for a cleaner onboarding experience.
+
 ## 1.6.10-lite (2026-11-25)
 
 ### Home Assistant Add-on Zero-Config & Ingress Fix

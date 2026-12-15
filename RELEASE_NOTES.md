@@ -2,6 +2,15 @@
 
 ---
 
+## [v1.6.11-LITE] - 2026-12-16
+
+### 问题修复与体验优化
+- **HA Ingress 静态资源路径自动补全**：新增前端统一路径解析工具，在 Home Assistant Add-on（Ingress 反代）模式下自动为 `/floorplans/...` 与 `/icons/...` 拼接 `X-Ingress-Path` 前缀，彻底解决上传户型图及图标预览裂图问题。
+- **移除首次登录历史升级提醒弹窗**：清理 `v1.5.6-LITE` 时期遗留的首次登录“升级部署方式变更提醒”弹窗，提升首次使用体验。
+- **双架构镜像同步**：`linux/amd64` 与 `linux/arm64` 已同步推送至 GHCR（`ghcr.io/24kbrother/aura-grid:v1.6.11-lite` / `:latest`）及阿里云 ACR。
+
+---
+
 ## 🌟 [v1.6.0-LITE] - 2026-08-17 (Golden Milestone)
 
 ### 🤖 1. 智能管家 (AI Agent) 核心架构全量下放

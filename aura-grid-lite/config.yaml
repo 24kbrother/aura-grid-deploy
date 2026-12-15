@@ -1,7 +1,7 @@
 name: "Aura Grid Lite"
 description: "Aura Grid 开源全屋智能数字孪生控制中枢 (支持 HAOS / 冬瓜OS)"
 slug: "aura_grid_lite"
-version: "1.6.10-lite"
+version: "1.6.11-lite"
 image: "ghcr.io/24kbrother/aura-grid"
 init: false
 arch:
